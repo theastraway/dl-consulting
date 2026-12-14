@@ -1,0 +1,80 @@
+/* Danielle & Co. Aura layer styles (see aura.js). Everything here is decoration: aria-hidden, pointer-events none. */
+.aurora{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:screen;opacity:.9;pointer-events:none}
+.hero.aurora-css .hero-media::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 70% 45%,rgba(217,199,160,.45),transparent 70%),radial-gradient(35% 40% at 40% 70%,rgba(240,180,170,.28),transparent 70%),radial-gradient(35% 40% at 85% 25%,rgba(150,190,170,.3),transparent 70%);animation:auraBreath 9.5s ease-in-out infinite}
+@keyframes auraBreath{0%,100%{opacity:.55;transform:scale(.96)}45%{opacity:1;transform:scale(1.05)}}
+.hero-shade{z-index:1}
+.hero .scroll-cue,.hero .hero-inner{z-index:3}
+.breath-cue{position:absolute;z-index:2;right:56px;bottom:48px;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,248,242,.7);display:flex;align-items:center;gap:12px;pointer-events:none}
+.breath-cue::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--champagne))}
+.breath-cue{transition:opacity .8s;opacity:.85}
+@media (max-width:980px){.breath-cue{right:auto;left:28px;bottom:auto;top:92px}.breath-cue::before{width:22px}}
+
+/* floating light motes + soft gradient mesh */
+.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.difference,.assess,.final{isolation:isolate}
+.mesh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mesh i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;will-change:transform;opacity:.5}
+.mesh i:nth-child(1){left:-18vmax;top:-22vmax;background:radial-gradient(circle,rgba(184,155,94,.34),transparent 62%);animation:meshA 26s ease-in-out infinite alternate}
+.mesh i:nth-child(2){right:-22vmax;top:8%;background:radial-gradient(circle,rgba(120,170,150,.26),transparent 62%);animation:meshB 32s ease-in-out infinite alternate}
+.mesh i:nth-child(3){left:20%;bottom:-34vmax;background:radial-gradient(circle,rgba(230,160,150,.24),transparent 62%);animation:meshC 38s ease-in-out infinite alternate}
+@keyframes meshA{to{transform:translate3d(18vmax,12vmax,0) scale(1.15)}}
+@keyframes meshB{to{transform:translate3d(-16vmax,10vmax,0) scale(.9)}}
+@keyframes meshC{to{transform:translate3d(-12vmax,-14vmax,0) scale(1.2)}}
+
+/* prism / crystal light over the statement band */
+.prism{position:absolute;inset:-6% 0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;--px:0;--py:0;--sy:0}
+.prism i{position:absolute;top:-10%;height:120%;width:16%;opacity:.8;transform:translate3d(calc(var(--px) * var(--k,60px) + var(--sy) * var(--k2,80px)),0,0) skewX(-18deg);background:linear-gradient(180deg,transparent 0%,rgba(255,236,200,.0) 8%,rgba(255,236,200,.55) 34%,rgba(190,225,230,.4) 52%,rgba(240,190,200,.45) 68%,transparent 96%);will-change:transform;animation:prismPulse 9s ease-in-out infinite}
+.prism i:nth-child(1){left:42%;--k:70px;--k2:90px;width:7%}
+.prism i:nth-child(2){left:50%;--k:-40px;--k2:140px;width:13%;animation-delay:-2s;opacity:.35}
+.prism i:nth-child(3){left:62%;--k:90px;--k2:-60px;width:5%;animation-delay:-4s}
+.prism i:nth-child(4){left:70%;--k:-70px;--k2:110px;width:11%;animation-delay:-6s;opacity:.4}
+.prism i:nth-child(5){left:82%;--k:50px;--k2:-120px;width:6%;animation-delay:-1s}
+.prism i:nth-child(6){left:90%;--k:-30px;--k2:70px;width:9%;animation-delay:-5s;opacity:.3}
+@keyframes prismPulse{0%,100%{filter:hue-rotate(0deg) brightness(.9)}50%{filter:hue-rotate(50deg) brightness(1.2)}}
+
+/* light leaks drifting across photo frames */
+.pmask::after,.wellmask::after,.wmask::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(60% 50% at 20% 15%,rgba(255,225,170,.75),transparent 70%),radial-gradient(50% 45% at 90% 95%,rgba(240,170,160,.55),transparent 70%);animation:leak 16s ease-in-out infinite alternate}
+.pmask,.wellmask,.wmask{position:relative}
+@keyframes leak{from{transform:translate3d(-6%,-3%,0) scale(1.1);opacity:.55}to{transform:translate3d(8%,5%,0) scale(1.25);opacity:1}}
+.problems-media,.who-media,.well-media{transition:transform .8s var(--ease-out);will-change:transform}
+
+/* pointer glow on cards (desktop) + glass touches */
+.card,.start-item,.who-item,.walkaway{--mx:50%;--my:50%}
+.card::after,.start-item::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(217,199,160,.26),transparent 70%)}
+.start-item{position:relative}
+.card:hover::after,.start-item:hover::after{opacity:1}
+.card.featured::after{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(217,199,160,.2),transparent 70%)}
+.walkaway{position:relative;background-image:radial-gradient(420px circle at var(--mx) var(--my),rgba(217,199,160,.14),transparent 70%)}
+.qz-card{backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);background:linear-gradient(160deg,rgba(251,248,242,.09),rgba(251,248,242,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 60px rgba(0,0,0,.25)}
+.final .contact-form{backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15)}
+
+/* delightful reveals: lift, soften, and bloom */
+.rule.reveal{transform:scaleX(0);transform-origin:left}
+.rule.reveal.in{transform:none}
+
+/* easter egg: a minute to breathe */
+.breathe{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;opacity:0;transition:opacity .5s;color:var(--ivory);background:radial-gradient(ellipse at 50% 40%,#3a2f20,#14130f 72%)}
+.breathe[hidden]{display:none}
+.breathe.on{opacity:1}
+.b-orb{position:relative;width:min(46vmin,320px);aspect-ratio:1;margin-bottom:46px;transform:scale(.62);transition:transform 4s cubic-bezier(.4,0,.2,1)}
+.b-orb i{position:absolute;inset:0;border-radius:50%}
+.b-orb i:nth-child(1){background:radial-gradient(circle at 50% 45%,rgba(255,240,205,.95),rgba(217,199,160,.55) 38%,rgba(184,155,94,.12) 66%,transparent 72%)}
+.b-orb i:nth-child(2){inset:-14%;background:radial-gradient(circle,transparent 58%,rgba(190,225,230,.2) 64%,rgba(240,190,200,.18) 72%,transparent 80%);animation:bspin 18s linear infinite}
+.b-orb i:nth-child(3){inset:-34%;background:radial-gradient(circle,transparent 60%,rgba(217,199,160,.12) 70%,transparent 78%)}
+.b-orb.in{transform:scale(1.22);transition-duration:4s}
+.b-orb.hold{transform:scale(1.22)}
+.b-orb.out{transform:scale(.62);transition-duration:6s}
+.b-orb.done{transform:scale(.9);transition-duration:2s}
+@keyframes bspin{to{transform:rotate(360deg)}}
+.b-msg{font-family:var(--serif);font-weight:300;font-size:clamp(30px,5vw,56px);line-height:1.15;max-width:22ch;margin:0 0 12px;color:var(--ivory)}
+.b-sub{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--champagne);min-height:1.4em;margin:0 0 40px}
+html.breathing{overflow:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  .mesh i,.prism i,.pmask::after,.wellmask::after,.wmask::after,.b-orb i,.hero.aurora-css .hero-media::after{animation:none!important}
+  .reveal{filter:none!important}
+  .rule.reveal{transform:none}
+  .b-orb{transition:none!important}
+  .problems-media,.who-media,.well-media{transform:none!important}
+}
+@media (max-width:640px){.mesh i{width:90vmax;height:90vmax}}
