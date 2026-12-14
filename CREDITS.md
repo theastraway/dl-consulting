@@ -1,7 +1,7 @@
 # Photo & video credits — Danielle & Co. website (v4)
 
 All photos are from **Pexels** and used under the Pexels License (free for commercial use, no attribution required; credit given here as good practice). Files were downloaded once, resized, and recompressed locally (JPEG q70, max 2200px hero / 1100–1600px others; total ≈1.6 MB).
-No photo shows a person's face. No image depicts Danielle or any client. The About portrait is Danielle's own photo (img/danielle-lamb-portrait.jpg), supplied by Danielle.
+No image depicts Danielle or any client. The founder-note portrait is a softened, cropped version of the supplied photo (img/founder-soft.jpg), supplied by Danielle.
 
 | Local file | Used in | Photographer | Source |
 |---|---|---|---|
