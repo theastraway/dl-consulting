@@ -77,3 +77,54 @@ html.film-on .contact-form{background:rgba(20,18,14,.5);border:1px solid rgba(21
   .qz-card{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (prefers-reduced-motion:reduce){.reveal{transition-duration:.01s}.vip img{transition:none}}
+
+/* ===== Round 6: AI intro film in the hero + legibility (WCAG AA over every film scene) ===== */
+:root{--gold-rich:#6E5427;--gold-text:#7A5C24;--gold-lux:#E4CF9E;--gold-glow:#F3E4BF}
+.hero-media{background:#1a1712}
+.hero-media .hero-poster,.hero-media .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero-media .hero-poster{transform:scale(1.04);animation:none}
+.hero-media .hero-video{opacity:0;transition:opacity 1.6s var(--ease-out)}
+.hero-media .hero-video.is-playing{opacity:1}
+html.film-on .hero-media{display:block}
+.hero-sub em{font-style:italic;color:var(--gold-glow)}
+.hero-title{color:#FBF8F2;text-shadow:0 2px 30px rgba(10,8,5,.35)}
+.hero-title em,.hero-title .soft em{color:var(--gold-lux)}
+.hero .eyebrow.gold,.hero-creds{color:var(--gold-lux)}
+.hero-sub{color:rgba(251,248,242,.94);text-shadow:0 1px 18px rgba(10,8,5,.45)}
+.hero-shade,html.film-on .hero-shade{background:linear-gradient(90deg,rgba(16,14,10,.84) 0%,rgba(16,14,10,.66) 38%,rgba(16,14,10,.18) 68%,rgba(16,14,10,0) 100%),linear-gradient(0deg,rgba(16,14,10,.5),transparent 40%)}
+
+/* dark glass sections: truly dark so ivory and gold always read (this also fixes the selector that let them turn pale) */
+html.film-on main>section.difference:not(.hero):not(.statement):not(.final),
+html.film-on main>section.assess:not(.hero):not(.statement):not(.final){background:rgba(18,16,13,.9);border-color:rgba(217,199,160,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 40px 90px rgba(0,0,0,.35)}
+.difference,.assess{color:rgba(251,248,242,.88)}
+.difference h2,.assess h2,.final h2{color:var(--gold-lux)}
+.difference h2 em,.assess h2 em,.final h2 em{color:var(--gold-glow)}
+.difference .eyebrow,.assess .eyebrow,.final .eyebrow,.statement .eyebrow{color:var(--gold-lux)}
+.diff-copy p,.assess-head p,.final p{color:rgba(251,248,242,.88)}
+
+/* light glass sections: deep espresso text, rich gold accents */
+html.film-on main>section:not(.hero):not(.statement):not(.final):not(.difference):not(.assess) .eyebrow:not(.gold){color:var(--gold-rich)}
+.problems h2 em,.services h2 em,.how h2 em,.who h2 em,.about h2 em,.faq h2 em,.wellbeing h2 em,.tri h2 em{color:var(--gold-text)}
+html.film-on main>section:not(.hero):not(.statement):not(.final):not(.difference):not(.assess) h2{color:var(--ink)}
+
+/* text that sits straight on the film: a steady dark scrim so it never washes out */
+html.film-on .statement::after{background:linear-gradient(90deg,rgba(14,12,9,.72) 0%,rgba(14,12,9,.62) 55%,rgba(14,12,9,.5) 100%)}
+html.film-on .statement-text,.statement-text{color:var(--gold-lux);text-shadow:0 2px 30px rgba(0,0,0,.4)}
+html.film-on .statement-text em,.statement-text em{color:#FBF8F2}
+html.film-on .final::after{background:radial-gradient(ellipse at center,rgba(14,12,9,.66),rgba(14,12,9,.6) 75%)}
+html.film-on .final{color:rgba(251,248,242,.9)}
+@media (max-width:760px),(pointer:coarse){
+  html.film-on main>section.difference:not(.hero):not(.statement):not(.final),
+  html.film-on main>section.assess:not(.hero):not(.statement):not(.final){background:rgba(18,16,13,.95)}
+  .hero-shade,html.film-on .hero-shade{background:linear-gradient(0deg,rgba(16,14,10,.9) 0%,rgba(16,14,10,.7) 50%,rgba(16,14,10,.38) 100%)}
+}
+@media (prefers-reduced-motion:reduce){.hero-media .hero-video{display:none}}
+/* small gold text on light glass: a deeper, richer gold so it reads (4.5:1+) */
+.proof-unit,.problem-list .n,.num,.tri-item figcaption span,.well-list .n,.measure-list li span,.founder-copy cite{color:var(--gold-rich)}
+.step .n{color:#8A6A2E}
+.difference .num,.assess .num{color:var(--gold-lux)}
+/* hero: small text gets its own soft scrim, header button reads over the bright film */
+.scroll-cue span,.breath-cue{color:#FBF8F2;text-shadow:0 1px 10px rgba(10,8,5,.7)}
+.scroll-cue span,.breath-cue span{background:rgba(16,14,10,.42);padding:5px 10px;border-radius:999px}
+.site-header:not(.scrolled) .btn-ghost{background:rgba(16,14,10,.5);color:#FBF8F2;border-color:rgba(228,207,158,.6)}
+.breath-cue{opacity:1;background:rgba(16,14,10,.42);padding:5px 12px;border-radius:999px}
